@@ -12,7 +12,7 @@ Repo for assignments and stuff
 * C# developer (yes! Microsoft is the next Apple)
 * currently doing my co-op developing web application in Angular1.x, ASP.NET WebApi, Qlik Sense BI for a financial company
 * [![alt text](https://cdn3.iconfinder.com/data/icons/free-social-icons/67/linkedin_circle_color-24.png) LinkedIn](https://www.linkedin.com/in/harivikas/)
-* [my outdated personal webpage](http://meetvikas.net)
+* [my personal webpage](http://meetvikas.net)
 ---
 
 ### Links
