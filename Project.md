@@ -67,12 +67,62 @@ For large organizations, the ability to impose a common template and license acr
 ***
 
 ### Relations
+
+**Between Users**
+
 <table>
 	<tr>
 		<th></th>
 		<th> Member </th>
 		<th> Project Owner </th>
 		<th> Tenant </th>
+	</tr>
+	<tr>
+		<td> <b>Member</b> </td>
+		<td> - </td>
+		<td>
+			Works under Project owner <br/> <br/>
+			Submits markup for approval
+		</td>
+		<td> 
+			Works under tenant <br/> <br/>
+			Obtains access from tenant			
+		</td>
+	</tr>
+	<tr>
+		<td> <b>Project Owner</b> </td>
+		<td> 
+			Assigns members to project <br/> <br/>
+			Grants access
+		</td>
+		<td>
+			-
+		</td>
+		<td> 
+			Works under tenant <br/> <br/>
+			Assigned to project by tenant <br/> <br/>
+			Obtains access from tenant
+		</td>
+	</tr>
+	<tr>
+		<td> <b>Tenant</b> </td>
+		<td> 
+			Creates Members<br/> <br/>
+			Assigns members to projects
+		</td>
+		<td>
+			Creates Project owners<br/> <br/>
+			Assigns project owners to projects
+		</td>
+		<td> - </td>
+	</tr>
+</table>
+
+**of Users With Domain Objects**
+
+<table>
+	<tr>
+		<th></th>
 		<th> Markdown </th>
 		<th> Template </th>
 		<th> Markdown Image </th>
@@ -81,14 +131,6 @@ For large organizations, the ability to impose a common template and license acr
 	</tr>
 	<tr>
 		<td> <b>Member</b> </td>
-		<td> - </td>
-		<td>
-			Works under Project owner <br/> <br/>
-			Submits markup for approval
-		<td> 
-			Works under tenant <br/> <br/>
-			Obtains access from tenant			
-		</td>
 		<td>
 			Creates markdown <br/> <br/>
 			Saves markdown <br/> <br/>
@@ -115,17 +157,6 @@ For large organizations, the ability to impose a common template and license acr
 	</tr>
 	<tr>
 		<td> <b>Project Owner</b> </td>
-		<td> 
-			Assigns members to project <br/> <br/>
-			Grants access
-		</td>
-		<td>
-			-
-		<td> 
-			Works under tenant <br/> <br/>
-			Assigned to project by tenant <br/> <br/>
-			Obtains access from tenant
-		</td>
 		<td>
 			Approves markdown <br/> <br/>
 			Shares markdown <br/> <br/>
@@ -149,16 +180,6 @@ For large organizations, the ability to impose a common template and license acr
 	</tr>
 	<tr>
 		<td> <b>Tenant</b> </td>
-		<td> 
-			Creates Members<br/> <br/>
-			Assigns members to projects
-		</td>
-		<td>
-			Creates Project owners<br/> <br/>
-			Assigns project owners to projects
-		<td> 
-			-
-		</td>
 		<td>
 			Approves markdown <br/> <br/>
 			Shares markdown <br/> <br/>
@@ -182,11 +203,21 @@ For large organizations, the ability to impose a common template and license acr
 			has multiple projects
 		</td>
 	</tr>
+</table>
+
+**Between Domain Objects**
+
+<table>
+	<tr>
+		<th></th>
+		<th> Markdown </th>
+		<th> Template </th>
+		<th> Markdown Image </th>
+		<th> License </th>
+		<th> Project </th>
+	</tr>
 	<tr>
 		<td> <b>Markdown</b> </td>
-		<td> - </td>
-		<td> - </td>
-		<td> - </td>
 		<td> - </td>
 		<td> 
 			Part of template <br/> <br/>
@@ -204,9 +235,6 @@ For large organizations, the ability to impose a common template and license acr
 	</tr>
 	<tr>
 		<td> <b>Template</b> </td>
-		<td> - </td>
-		<td> - </td>
-		<td> - </td>
 		<td> Consists of markdown </td>
 		<td> - </td>
 		<td> 
@@ -221,9 +249,6 @@ For large organizations, the ability to impose a common template and license acr
 	</tr>
 	<tr>
 		<td> <b>Markdown Image</b> </td>
-		<td> - </td>
-		<td> - </td>
-		<td> - </td>
 		<td> Part of markdown </td>
 		<td> Part of template</td>
 		<td> - </td>
@@ -234,9 +259,6 @@ For large organizations, the ability to impose a common template and license acr
 	</tr>
 	<tr>
 		<td> <b>License</b> </td>
-		<td> - </td>
-		<td> - </td>
-		<td> - </td>
 		<td> Referred in markdown </td>
 		<td> Referred in template</td>
 		<td> Contains Images </td>
@@ -247,9 +269,6 @@ For large organizations, the ability to impose a common template and license acr
 	</tr>
 	<tr>
 		<td> <b>Project</b> </td>
-		<td> - </td>
-		<td> - </td>
-		<td> - </td>
 		<td> Contains markdown </td>
 		<td> Contains templates</td>
 		<td> - </td>
