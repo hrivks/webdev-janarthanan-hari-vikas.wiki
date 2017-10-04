@@ -1,0 +1,259 @@
+# WriteMe.md
+
+Online README.md markdown editor for GitHub
+- Visually create README.md file
+- Full list of GitHub supported markdown
+- Live WYSIWYG preview as you type
+- Template support: Create templates and reuse them across projects. Create uniform headers, footers, and text elements common to you, your team or your organization.
+- Image and Icon support: Choose from thousands of icons or upload your custom image
+- Set custom sizes for your images and icons
+- Stay Connected: Push created mark-up directly to Git. Of course, you can also download the markup and push it yourself
+- Save Draft and resume later
+- Choose License from a list of all available GitHub licenses or globally set a custom license for all your projects
+- Text Emoji and Glyphicon support
+- Tenancy: Globally manage default templates and license for all projects in your organization
+
+***
+### Problem Statement
+In GitHub, README.md is the file shown on a repository’s home page containing information about the project, license, author, organization etc. The markdown is not obvious and can be time consuming to format manually. Also, since GitHub does not load custom stylesheets, displaying an image of custom size is quite tedious.
+In addition, large organizations may require a common README template with a universal header, footer and license across all their projects.
+
+***
+
+### Problem Statement
+A WYSIWYG editor for README.md file with options to select available GitHub supported markdowns, embed images, links. Also the capability to create templates that can be reused across multiple projects.
+Ability to directly push to Git.
+For large organizations, the ability to impose a common template and license across all their projects.
+
+***
+
+### Domain Objects
+- **Markdown** : The markdown created by the user for a repository
+- **Template** : A predefined markdown format that can be saved, reused and customized.
+- **Markdown Image** : Custom images embeddable in a markdown
+- **Project** : Represents a GitHub repository
+
+***
+
+### Human Users
+- **Member** : Primary user who creates markdowns
+- **Project Owner** : User who creates and manages projects
+- **Tenant** : User who manages all projects of an organization
+
+***
+
+### User Goals
+**Member** can
+- Create markdown for a project
+- Use an existing markdown and customize it
+- Upload custom images to be embedded into the markdown
+- Save a markdown and work on it later
+- Create and save markdown templates
+- Submit a markdown for approval (if approval workflow is set up)
+- Push markdown to Git or download markdown
+
+**Project Owner** can
+- Create a project and integrate it with GitHub
+- Add members to the project
+- Define a default template for the project
+- Define a License for the project
+- Approve / Reject a mark-up created by a member before pushing to GitHub
+
+**Tenant** can
+- Add Project Owners and members to the tenancy
+- Globally set License for all projects
+- Globally define templates – header / footer images and text for all projects
+
+***
+
+### Relations
+<table>
+	<tr>
+		<th></th>
+		<th> Member </th>
+		<th> Project Owner </th>
+		<th> Tenant </th>
+		<th> Markdown </th>
+		<th> Template </th>
+		<th> Markdown Image </th>
+		<th> License </th>
+		<th> Project </th>
+	</tr>
+	<tr>
+		<td> <b>Member</b> </td>
+		<td> - </td>
+		<td>
+			Works under Project owner <br/> <br/>
+			Submits markup for approval
+		<td> 
+			Works under tenant <br/> <br/>
+			Obtains access from tenant			
+		</td>
+		<td>
+			Creates markdown <br/> <br/>
+			Saves markdown <br/> <br/>
+			Shares markdown <br/> <br/>
+			Publishes markdown <br/> <br/>
+		</td>
+		<td> 
+			Creates templates <br/> <br/>
+			Uses templates <br/> <br/>
+			Shares templates <br/> <br/>
+			Publishes markdown <br/> <br/>
+		</td>
+		<td> 
+			Uploads Image <br/> <br/>
+			Uses image <br/> <br/>
+			Customizes image siz <br/> <br/>
+		</td>
+		<td> 
+			Selects license
+		</td>
+		<td> 
+			Is part of project
+		</td>
+	</tr>
+	<tr>
+		<td> <b>Project Owner</b> </td>
+		<td> 
+			Assigns members to project <br/> <br/>
+			Grants access
+		</td>
+		<td>
+			-
+		<td> 
+			Works under tenant <br/> <br/>
+			Assigned to project by tenant <br/> <br/>
+			Obtains access from tenant
+		</td>
+		<td>
+			Approves markdown <br/> <br/>
+			Shares markdown <br/> <br/>
+			Publishes markdown <br/> <br/>
+		</td>
+		<td> 
+			Mandates templates
+		</td>
+		<td> 
+			Uploads Image <br/> <br/>
+			Uses image <br/> <br/>
+			Customizes image siz <br/> <br/>
+		</td>
+		<td> 
+			Select existing license  <br/> <br/>
+			Creates custom license
+		</td>
+		<td> 
+			Manage a project
+		</td>
+	</tr>
+	<tr>
+		<td> <b>Tenant</b> </td>
+		<td> 
+			Creates Members<br/> <br/>
+			Assigns members to projects
+		</td>
+		<td>
+			Creates Project owners<br/> <br/>
+			Assigns project owners to projects
+		<td> 
+			-
+		</td>
+		<td>
+			Approves markdown <br/> <br/>
+			Shares markdown <br/> <br/>
+			Publishes markdown <br/> <br/>
+		</td>
+		<td> 
+			Creates global templates  <br/> <br/>
+			Mandates a global tempalte for all projects
+		</td>
+		<td> 
+			Uploads Image <br/> <br/>
+			Uses image <br/> <br/>
+			Customizes image siz <br/> <br/>
+		</td>
+		<td> 
+			Select a gloabl license  <br/> <br/>
+			Permits subset of license to be used by project owners & members
+			Creates custom global license
+		</td>
+		<td> 
+			has multiple projects
+		</td>
+	</tr>
+	<tr>
+		<td> <b>Markdown</b> </td>
+		<td> - </td>
+		<td> - </td>
+		<td> - </td>
+		<td> - </td>
+		<td> 
+			Part of template <br/> <br/>
+			Reused in multiple templates
+		</td>
+		<td> 
+			Contains images
+		</td>
+		<td> 
+			-
+		</td>
+		<td> 
+			Exists in a project
+		</td>
+	</tr>
+	<tr>
+		<td> <b>Template</b> </td>
+		<td> - </td>
+		<td> - </td>
+		<td> - </td>
+		<td> Consists of markdown </td>
+		<td> - </td>
+		<td> 
+			Contains images
+		</td>
+		<td> 
+			Contains refernce to a license
+		</td>
+		<td> 
+			Exists in a project
+		</td>
+	</tr>
+	<tr>
+		<td> <b>Markdown Image</b> </td>
+		<td> - </td>
+		<td> - </td>
+		<td> - </td>
+		<td> Part of markdown </td>
+		<td> Part of template</td>
+		<td> - </td>
+		<td> - </td>
+		<td> 
+			Exists in a project
+		</td>
+	</tr>
+	<tr>
+		<td> <b>License</b> </td>
+		<td> - </td>
+		<td> - </td>
+		<td> - </td>
+		<td> Referred in markdown </td>
+		<td> Referred in template</td>
+		<td> Contains Images </td>
+		<td> - </td>
+		<td> 
+			Exists in a project
+		</td>
+	</tr>
+	<tr>
+		<td> <b>Project</b> </td>
+		<td> - </td>
+		<td> - </td>
+		<td> - </td>
+		<td> Contains markdown </td>
+		<td> Contains templates</td>
+		<td> - </td>
+		<td> has a license</td>
+		<td> - </td>
+	</tr>
+</table>
