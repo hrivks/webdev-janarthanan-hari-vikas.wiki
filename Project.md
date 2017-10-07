@@ -276,3 +276,8 @@ For large organizations, the ability to impose a common template and license acr
 		<td> - </td>
 	</tr>
 </table>
+
+### APIs
+* GitHub api : retrieve and commit README.md files
+* IconFinder api : search and include icons
+* rsz.io : image resize and manipulation
