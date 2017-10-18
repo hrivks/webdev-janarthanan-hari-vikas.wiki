@@ -32,13 +32,14 @@ For large organizations, the ability to impose a common template and license acr
 - **Template** : A predefined markdown format that can be saved, reused and customized.
 - **Markdown Image** : Custom images embeddable in a markdown
 - **Project** : Represents a GitHub repository
+- **Tenancy** : Represents a Organization / Company / Developer group or community
 
 ***
 
 ### Human Users
 - **Member** : Primary user who creates markdowns
 - **Project Owner** : User who creates and manages projects
-- **Tenant** : User who manages all projects of an organization
+- **Tenancy** : User who manages all projects of an organization
 
 ***
 
@@ -56,12 +57,12 @@ For large organizations, the ability to impose a common template and license acr
 - Create a project and integrate it with GitHub
 - Add members to the project
 - Define a default template for the project
-- Define a License for the project
 - Approve / Reject a mark-up created by a member before pushing to GitHub
 
 **Tenant** can
 - Add Project Owners and members to the tenancy
-- Globally set License for all projects
+- Add additional tenant users to tenancy
+- Deactivate tenancy
 - Globally define templates – header / footer images and text for all projects
 
 ***
@@ -114,7 +115,7 @@ For large organizations, the ability to impose a common template and license acr
 			Creates Project owners<br/> <br/>
 			Assigns project owners to projects
 		</td>
-		<td> - </td>
+		<td> Adds additional tenant users to tenancy </td>
 	</tr>
 </table>
 
@@ -126,8 +127,8 @@ For large organizations, the ability to impose a common template and license acr
 		<th> Markdown </th>
 		<th> Template </th>
 		<th> Markdown Image </th>
-		<th> License </th>
 		<th> Project </th>
+		<th> Tenancy </th>
 	</tr>
 	<tr>
 		<td> <b>Member</b> </td>
@@ -149,10 +150,10 @@ For large organizations, the ability to impose a common template and license acr
 			Customizes image siz <br/> <br/>
 		</td>
 		<td> 
-			Selects license
+			Is part of project
 		</td>
 		<td> 
-			Is part of project
+			Is part of tenancy
 		</td>
 	</tr>
 	<tr>
@@ -171,12 +172,11 @@ For large organizations, the ability to impose a common template and license acr
 			Customizes image siz <br/> <br/>
 		</td>
 		<td> 
-			Select existing license  <br/> <br/>
-			Creates custom license
-		</td>
-		<td> 
 			Manage a project
 		</td>
+		<td> 
+			Is part of tenancy
+		</td>		
 	</tr>
 	<tr>
 		<td> <b>Tenant</b> </td>
@@ -187,7 +187,7 @@ For large organizations, the ability to impose a common template and license acr
 		</td>
 		<td> 
 			Creates global templates  <br/> <br/>
-			Mandates a global tempalte for all projects
+			Mandates a global template for all projects
 		</td>
 		<td> 
 			Uploads Image <br/> <br/>
@@ -195,13 +195,14 @@ For large organizations, the ability to impose a common template and license acr
 			Customizes image siz <br/> <br/>
 		</td>
 		<td> 
-			Select a gloabl license  <br/> <br/>
-			Permits subset of license to be used by project owners & members
-			Creates custom global license
-		</td>
-		<td> 
 			has multiple projects
 		</td>
+		<td> 
+			Is part of tenancy
+			Manages tenancy
+			Adds / Removes users to tenancy
+			Deactivates a tenancy
+		</td>		
 	</tr>
 </table>
 
@@ -213,8 +214,8 @@ For large organizations, the ability to impose a common template and license acr
 		<th> Markdown </th>
 		<th> Template </th>
 		<th> Markdown Image </th>
-		<th> License </th>
 		<th> Project </th>
+		<th> Tenancy </th>
 	</tr>
 	<tr>
 		<td> <b>Markdown</b> </td>
@@ -227,11 +228,11 @@ For large organizations, the ability to impose a common template and license acr
 			Contains images
 		</td>
 		<td> 
-			-
-		</td>
-		<td> 
 			Exists in a project
 		</td>
+		<td> 
+			-
+		</td>		
 	</tr>
 	<tr>
 		<td> <b>Template</b> </td>
@@ -241,10 +242,10 @@ For large organizations, the ability to impose a common template and license acr
 			Contains images
 		</td>
 		<td> 
-			Contains refernce to a license
+			Exists in a project
 		</td>
 		<td> 
-			Exists in a project
+			Exists in tenancy
 		</td>
 	</tr>
 	<tr>
@@ -252,29 +253,28 @@ For large organizations, the ability to impose a common template and license acr
 		<td> Part of markdown </td>
 		<td> Part of template</td>
 		<td> - </td>
-		<td> - </td>
 		<td> 
 			Exists in a project
 		</td>
-	</tr>
-	<tr>
-		<td> <b>License</b> </td>
-		<td> Referred in markdown </td>
-		<td> Referred in template</td>
-		<td> Contains Images </td>
-		<td> - </td>
-		<td> 
-			Exists in a project
-		</td>
+		<td> Exists in tenancy </td>
 	</tr>
 	<tr>
 		<td> <b>Project</b> </td>
 		<td> Contains markdown </td>
 		<td> Contains templates</td>
 		<td> - </td>
-		<td> has a license</td>
 		<td> - </td>
+		<td> has a license</td>		
 	</tr>
+	<tr>
+		<td> <b>Tenancy</b> </td>
+		<td> - </td>
+		<td> Contains all template</td>
+		<td> Contains all Images </td>
+		<td> Contains all projects</td>
+		<td> - </td>		
+	</tr>
+	
 </table>
 
 ### APIs
