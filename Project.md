@@ -277,6 +277,9 @@ For large organizations, the ability to impose a common template and license acr
 	
 </table>
 
+### UML
+![](https://raw.githubusercontent.com/hrivks/blob/master/WebDev%20Project%20UML.png)
+
 ### APIs
 * GitHub api : retrieve and commit README.md files
 * IconFinder api : search and include icons
