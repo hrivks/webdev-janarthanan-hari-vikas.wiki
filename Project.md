@@ -20,7 +20,7 @@ In addition, large organizations may require a common README template with a uni
 
 ***
 
-### Problem Statement
+### Proposed Solution
 A WYSIWYG editor for README.md file with options to select available GitHub supported markdowns, embed images, links. Also the capability to create templates that can be reused across multiple projects.
 Ability to directly push to Git.
 For large organizations, the ability to impose a common template and license across all their projects.
