@@ -9,7 +9,6 @@ Online README.md markdown editor for GitHub
 - Set custom sizes for your images and icons
 - Stay Connected: Push created mark-up directly to Git. Of course, you can also download the markup and push it yourself
 - Save Draft and resume later
-- Choose License from a list of all available GitHub licenses or globally set a custom license for all your projects
 - Text Emoji and Glyphicon support
 - Tenancy: Globally manage default templates and license for all projects in your organization
 
